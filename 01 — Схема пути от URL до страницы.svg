@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1180" viewBox="0 0 1080 1180" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .box { fill:#eef4ff; stroke:#2b6cb0; stroke-width:2; rx:10; }
+      .server { fill:#eaf7ec; stroke:#2f855a; stroke-width:2; rx:10; }
+      .net { fill:#fff6df; stroke:#b7791f; stroke-width:2; rx:10; }
+      .t { font-size:17px; fill:#1a202c; }
+      .ts { font-size:14px; fill:#4a5568; }
+      .h { font-size:24px; font-weight:bold; fill:#1a202c; }
+      .lbl { font-size:13px; fill:#4a5568; }
+      line { stroke:#444; stroke-width:2; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1080" height="1180" fill="#ffffff"/>
+  <text x="40" y="50" class="h">Путь от введённого URL до страницы на экране</text>
+  <text x="40" y="78" class="ts">Синий — браузер, зелёный — сервер, жёлтый — сеть/DNS</text>
+
+  <rect x="300" y="110" width="480" height="62" class="box"/>
+  <text x="324" y="136" class="t">1. Пользователь вводит URL в браузер</text>
+  <text x="324" y="158" class="ts">https://habr.com/ru/feed/ + Enter</text>
+  <line x1="540" y1="172" x2="540" y2="200"/>
+
+  <rect x="300" y="200" width="480" height="62" class="box"/>
+  <text x="324" y="226" class="t">2. Браузер разбирает URL</text>
+  <text x="324" y="248" class="ts">протокол https · домен habr.com · путь /ru/feed/</text>
+  <line x1="540" y1="262" x2="540" y2="290"/>
+
+  <rect x="300" y="290" width="480" height="62" class="net"/>
+  <text x="324" y="316" class="t">3. DNS: доменное имя → IP-адрес</text>
+  <text x="324" y="338" class="ts">браузер запрашивает DNS-сервер (или кэш)</text>
+  <line x1="540" y1="352" x2="540" y2="380"/>
+
+  <rect x="300" y="380" width="480" height="62" class="net"/>
+  <text x="324" y="406" class="t">4. TCP-соединение + TLS-рукопожатие</text>
+  <text x="324" y="428" class="ts">устанавливается защищённый канал HTTPS</text>
+  <line x1="540" y1="442" x2="540" y2="470"/>
+
+  <rect x="300" y="470" width="480" height="62" class="net"/>
+  <text x="324" y="496" class="t">5. HTTP-запрос от браузера к серверу</text>
+  <text x="324" y="518" class="ts">GET /ru/feed/ HTTP/1.1 · Host: habr.com</text>
+  <line x1="540" y1="532" x2="540" y2="560"/>
+
+  <rect x="300" y="560" width="480" height="62" class="server"/>
+  <text x="324" y="586" class="t">6. Сервер обрабатывает запрос</text>
+  <text x="324" y="608" class="ts">логика + БД → HTTP-ответ 200 OK + HTML</text>
+  <line x1="540" y1="622" x2="540" y2="650"/>
+
+  <rect x="300" y="650" width="480" height="62" class="box"/>
+  <text x="324" y="676" class="t">7. Браузер получает HTML и строит DOM</text>
+  <text x="324" y="698" class="ts">разбор разметки, структура документа</text>
+  <line x1="540" y1="712" x2="540" y2="740"/>
+
+  <rect x="300" y="740" width="480" height="62" class="box"/>
+  <text x="324" y="766" class="t">8. Загрузка CSS, JavaScript, картинок, шрифтов</text>
+  <text x="324" y="788" class="ts">новые HTTP-запросы и ответы сервера</text>
+  <line x1="540" y1="802" x2="540" y2="830"/>
+
+  <rect x="300" y="830" width="480" height="62" class="box"/>
+  <text x="324" y="856" class="t">9. Рендеринг страницы</text>
+  <text x="324" y="878" class="ts">DOM + CSSOM → render tree → layout → paint → compositing</text>
+  <line x1="540" y1="892" x2="540" y2="920"/>
+
+  <rect x="300" y="920" width="480" height="62" class="box"/>
+  <text x="324" y="946" class="t">10. Выполняется JavaScript</text>
+  <text x="324" y="968" class="ts">изменения DOM, fetch, реакция на действия пользователя</text>
+  <line x1="540" y1="982" x2="540" y2="1010"/>
+
+  <rect x="300" y="1010" width="480" height="62" class="box"/>
+  <text x="324" y="1036" class="t">11. Пользователь видит готовую страницу</text>
+  <text x="324" y="1058" class="ts">итоговое изображение на экране</text>
+
+  <rect x="40" y="1110" width="20" height="20" class="box"/>
+  <text x="70" y="1126" class="lbl">Браузер (клиент)</text>
+  <rect x="250" y="1110" width="20" height="20" class="server"/>
+  <text x="280" y="1126" class="lbl">Сервер</text>
+  <rect x="410" y="1110" width="20" height="20" class="net"/>
+  <text x="440" y="1126" class="lbl">Сеть / DNS / протоколы</text>
+</svg>
