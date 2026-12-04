@@ -1,0 +1,21 @@
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    int rawLogs[10] = {500, 404, 200, 500, 403, 404, 200, 502, 403, 500};
+    set<int> uniqueLogs;
+
+    // Вставляем данные. Дубликаты set отсеет сам.
+    for (int i = 0; i < 10; i++) {
+        uniqueLogs.insert(rawLogs[i]);
+    }
+
+    cout << "Уникальные коды ошибок в логе:" << endl;
+    for (int code : uniqueLogs) {
+        cout << code << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
